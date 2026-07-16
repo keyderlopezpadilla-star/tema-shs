@@ -1,0 +1,45 @@
+{%- comment -%} Featured collection product grid with reveal + optional carousel. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header {% if section.settings.center_heading %}section-header--center{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal="fade-up">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <div class="flex items-center justify-between" style="flex-wrap:wrap;gap:1rem;width:100%">
+        <h2 class="h2" data-reveal="fade-up">{{ section.settings.title }}</h2>
+        {%- if section.settings.collection != blank and section.settings.show_view_all -%}
+          <a href="{{ section.settings.collection.url }}" class="link-underline" data-reveal="fade-up">View all {% render 'icon', name: 'arrow-right' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- assign products = section.settings.collection.products -%}
+    {%- if products.size > 0 -%}
+      <div class="card-grid" style="--cols:{{ section.settings.columns }}" data-product-grid>
+        {%- for product in products limit: section.settings.product_limit -%}
+          {% render 'product-card', product: product, reveal: true, index: forloop.index0 %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="card-grid" style="--cols:{{ section.settings.columns }}">
+        {%- for i in (1..4) -%}
+          <div class="product-card"><div class="product-card__media">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div><div class="product-card__info"><h3 class="product-card__title">Product title</h3><span class="product-card__price">$0.00</span></div></div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Curated" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "label": "Products to show", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "center_heading", "label": "Center heading", "default": false },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' link", "default": true }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

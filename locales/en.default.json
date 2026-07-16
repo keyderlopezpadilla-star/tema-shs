@@ -1,0 +1,123 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "open_menu": "Open menu",
+      "close_menu": "Close menu",
+      "toggle_theme": "Toggle color theme",
+      "loading": "Loading",
+      "next": "Next",
+      "previous": "Previous",
+      "star_reviews_info": "{{ rating_value }} out of {{ rating_max }} stars"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products, collections, articles\u2026",
+      "results_for": "Results for \u201c{{ terms }}\u201d",
+      "no_results": "No results found for \u201c{{ terms }}\u201d.",
+      "products": "Products",
+      "collections": "Collections",
+      "pages": "Pages",
+      "articles": "Articles",
+      "suggestions": "Suggestions",
+      "view_all": "View all results"
+    },
+    "newsletter": {
+      "label": "Email",
+      "placeholder": "Enter your email",
+      "button": "Subscribe",
+      "success": "Thanks for subscribing."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "load_more": "Load more",
+      "loading": "Loading products\u2026"
+    },
+    "social": {
+      "follow_us": "Follow us"
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for doesn't exist.",
+      "link": "Continue shopping"
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Announcement",
+      "cart_count": "{{ count }} items in cart",
+      "account": "Account",
+      "wishlist": "Wishlist"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "empty_cta": "Start shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "note": "Order note",
+      "note_placeholder": "Add a note to your order",
+      "taxes_and_shipping": "Taxes and shipping calculated at checkout",
+      "free_shipping_progress": "You're {{ amount }} away from free shipping",
+      "free_shipping_qualified": "Congrats! You've unlocked free shipping.",
+      "recommendations": "You may also like",
+      "update": "Update"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "buy_it_now": "Buy it now",
+      "quantity": "Quantity",
+      "in_stock": "In stock",
+      "low_stock": "Only {{ count }} left",
+      "out_of_stock": "Out of stock",
+      "on_sale": "Sale",
+      "from_price": "From {{ price }}",
+      "vendor": "Vendor",
+      "sku": "SKU",
+      "description": "Description",
+      "shipping": "Shipping & returns",
+      "share": "Share",
+      "view_full_details": "View full details",
+      "media_gallery": "Product media gallery",
+      "related": "You may also like",
+      "recently_viewed": "Recently viewed"
+    },
+    "collection": {
+      "products_count": "{{ count }} products",
+      "empty": "No products found",
+      "sort_by": "Sort by",
+      "filter": "Filter",
+      "filter_and_sort": "Filter and sort",
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "apply": "Apply",
+      "price_from": "From",
+      "price_to": "To",
+      "grid_view": "Grid view",
+      "list_view": "List view"
+    },
+    "blog": {
+      "read_more": "Read article",
+      "by_author": "by {{ author }}",
+      "tags": "Tags",
+      "all": "All posts"
+    },
+    "article": {
+      "comments": "Comments",
+      "post_comment": "Post comment",
+      "back_to_blog": "Back to blog"
+    }
+  },
+  "customer": {
+    "account": { "title": "Account", "details": "Account details", "orders": "Orders", "addresses": "Addresses", "logout": "Log out", "no_orders": "You haven't placed any orders yet." },
+    "login": { "title": "Login", "email": "Email", "password": "Password", "sign_in": "Sign in", "forgot": "Forgot your password?", "guest": "Continue as guest", "create": "Create account" },
+    "register": { "title": "Create account", "first_name": "First name", "last_name": "Last name", "submit": "Create" },
+    "orders": { "order_number": "Order", "date": "Date", "payment_status": "Payment", "fulfillment_status": "Fulfillment", "total": "Total" }
+  }
+}

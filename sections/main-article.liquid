@@ -1,0 +1,41 @@
+{%- comment -%} Blog article page. {%- endcomment -%}
+<article class="section" data-section-id="{{ section.id }}">
+  <div class="page-width" style="max-width:820px">
+    {% render 'breadcrumbs' %}
+    <header class="text-center stack" data-reveal="fade-up">
+      <span class="eyebrow" style="justify-content:center">{{ article.published_at | date: '%B %d, %Y' }} · {{ 'sections.blog.by_author' | t: author: article.author }}</span>
+      <h1 class="h1">{{ article.title }}</h1>
+    </header>
+    {%- if article.image -%}
+      <div class="relative overflow-hidden rounded" style="aspect-ratio:16/9;margin:2rem 0" data-reveal="scale">
+        {% render 'responsive-image', image: article.image, sizes: '820px', loading: 'eager' %}
+      </div>
+    {%- endif -%}
+    <div class="rte" data-reveal="fade-up">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <section style="margin-top:3rem">
+        <h2 class="h3">{{ 'sections.article.comments' | t }} ({{ article.comments_count }})</h2>
+        {%- for comment in article.comments -%}
+          <div class="surface" style="padding:1.25rem;margin-top:1rem">
+            <strong>{{ comment.author }}</strong>
+            <div class="text-muted" style="margin-top:.5rem">{{ comment.content }}</div>
+          </div>
+        {%- endfor -%}
+        {%- form 'new_comment', article, class: 'stack', style: 'margin-top:1.5rem' -%}
+          <div class="grid grid-2">
+            <input type="text" name="comment[author]" placeholder="Name" required>
+            <input type="email" name="comment[email]" placeholder="Email" required>
+          </div>
+          <textarea name="comment[body]" rows="4" placeholder="Comment" required></textarea>
+          <button type="submit" class="button" data-magnetic>{{ 'sections.article.post_comment' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+
+    <div style="margin-top:2.5rem"><a href="{{ blog.url }}" class="link-underline">← {{ 'sections.article.back_to_blog' | t }}</a></div>
+  </div>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

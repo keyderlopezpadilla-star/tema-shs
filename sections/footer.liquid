@@ -1,0 +1,87 @@
+{%- comment -%} Premium footer with blocks: menu, text, newsletter. {%- endcomment -%}
+<footer class="site-footer" data-reveal="fade">
+  <div class="page-width">
+    <div class="footer-top">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'text' -%}
+              {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
+              <div class="text-muted stack" style="margin-top:1rem">{{ block.settings.text }}</div>
+              {%- if section.settings.show_social -%}<div style="margin-top:1.25rem">{% render 'social-icons' %}</div>{%- endif -%}
+            {%- when 'menu' -%}
+              {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
+              <ul role="list" class="stack" style="margin-top:1rem">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}" class="text-muted link-underline">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'newsletter' -%}
+              {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
+              <div class="text-muted" style="margin-top:1rem">{{ block.settings.text }}</div>
+              {% form 'customer', class: 'newsletter-form', style: 'margin-top:1rem' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="flex gap-sm">
+                  <input type="email" name="contact[email]" placeholder="{{ 'general.newsletter.placeholder' | t }}" required aria-label="{{ 'general.newsletter.label' | t }}">
+                  <button type="submit" class="button" data-magnetic>{{ 'general.newsletter.button' | t }}</button>
+                </div>
+                {%- if form.posted_successfully? -%}<p class="text-muted" style="margin-top:.5rem;color:var(--accent)">{{ 'general.newsletter.success' | t }}</p>{%- endif -%}
+              {% endform %}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer-bottom">
+      <div class="flex items-center gap-md">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+        {%- if settings.enable_theme_toggle and section.settings.show_theme_toggle -%}
+          <button class="button button--ghost" data-theme-toggle style="padding:.4rem .75rem;font-size:.8rem">{% render 'icon', name: 'moon' %} Theme</button>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <div class="payment-icons">
+          {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-group",
+  "settings": [
+    { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_theme_toggle", "label": "Show theme toggle", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "About" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Premium products, delivered fast.</p>" }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Join the list" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Early drops and member pricing.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

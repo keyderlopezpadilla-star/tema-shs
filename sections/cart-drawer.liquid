@@ -1,0 +1,10 @@
+{%- comment -%}
+  Section used purely to server-render the cart drawer contents for AJAX
+  updates (requested via ?section_id=cart-drawer or sections=cart-drawer).
+{%- endcomment -%}
+<div class="drawer__inner">
+  {% render 'cart-drawer-contents' %}
+</div>
+{% schema %}
+{ "name": "Cart drawer" }
+{% endschema %}

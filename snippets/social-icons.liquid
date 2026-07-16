@@ -1,0 +1,17 @@
+{%- comment -%} Renders social links defined in theme settings. {%- endcomment -%}
+{%- liquid
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_twitter != blank or settings.social_youtube != blank or settings.social_facebook != blank or settings.social_linkedin != blank
+    assign has_social = true
+  endif
+-%}
+{%- if has_social -%}
+  <ul role="list" class="social-list">
+    {%- if settings.social_instagram != blank -%}<li><a class="icon-button" href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a></li>{%- endif -%}
+    {%- if settings.social_tiktok != blank -%}<li><a class="icon-button" href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a></li>{%- endif -%}
+    {%- if settings.social_twitter != blank -%}<li><a class="icon-button" href="{{ settings.social_twitter }}" target="_blank" rel="noopener" aria-label="X">{% render 'icon', name: 'twitter' %}</a></li>{%- endif -%}
+    {%- if settings.social_youtube != blank -%}<li><a class="icon-button" href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a></li>{%- endif -%}
+    {%- if settings.social_facebook != blank -%}<li><a class="icon-button" href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a></li>{%- endif -%}
+    {%- if settings.social_linkedin != blank -%}<li><a class="icon-button" href="{{ settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% render 'icon', name: 'linkedin' %}</a></li>{%- endif -%}
+  </ul>
+{%- endif -%}

@@ -1,0 +1,39 @@
+{%- comment -%} Animated statistics / counters. {%- endcomment -%}
+<section class="section {% if section.settings.glass %}stats-glass{% endif %}" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header section-header--center"><h2 class="h2" data-reveal="fade-up">{{ section.settings.title }}</h2></div>
+    {%- endif -%}
+    <div class="stats {% if section.settings.glass %}glass{% endif %}" style="{% if section.settings.glass %}padding:clamp(2rem,4vw,3.5rem){% endif %}">
+      {%- for block in section.blocks -%}
+        <div class="stat text-center" data-reveal="fade-up" data-reveal-delay="{{ forloop.index0 | times: 100 }}" {{ block.shopify_attributes }}>
+          <div class="stat__value gradient-text" data-counter="{{ block.settings.value }}" data-prefix="{{ block.settings.prefix }}" data-suffix="{{ block.settings.suffix }}">{{ block.settings.prefix }}{{ block.settings.value }}{{ block.settings.suffix }}</div>
+          <div class="stat__label">{{ block.settings.label }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "checkbox", "id": "glass", "label": "Glass panel", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value (number)", "default": "10000" },
+        { "type": "text", "id": "prefix", "label": "Prefix" },
+        { "type": "text", "id": "suffix", "label": "Suffix", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Happy customers" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Stats", "blocks": [ {"type":"stat"}, {"type":"stat","settings":{"value":"4.9","suffix":"/5","label":"Average rating"}}, {"type":"stat","settings":{"value":"48","suffix":"h","label":"Avg. delivery"}}, {"type":"stat","settings":{"value":"30","label":"Day returns"}} ] }]
+}
+{% endschema %}

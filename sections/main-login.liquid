@@ -1,0 +1,29 @@
+{%- comment -%} Customer login + password recovery (toggle). {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width" style="max-width:440px">
+    <div id="CustomerLogin">
+      <h1 class="h2 text-center" data-reveal="fade-up">{{ 'customer.login.title' | t }}</h1>
+      {%- form 'customer_login', class: 'stack surface', style: 'padding:2rem;margin-top:1.5rem' -%}
+        {%- if form.errors -%}<p style="color:#f472b6">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="field"><label for="LoginEmail">{{ 'customer.login.email' | t }}</label><input id="LoginEmail" type="email" name="customer[email]" required></div>
+        <div class="field"><label for="LoginPassword">{{ 'customer.login.password' | t }}</label><input id="LoginPassword" type="password" name="customer[password]" required></div>
+        <button type="submit" class="button button--full button--lg" data-magnetic>{{ 'customer.login.sign_in' | t }}</button>
+        <a href="#recover" class="link-underline text-center text-muted" style="font-size:.85rem" onclick="document.getElementById('CustomerLogin').hidden=true;document.getElementById('RecoverPassword').hidden=false;return false">{{ 'customer.login.forgot' | t }}</a>
+      {%- endform -%}
+      <p class="text-center text-muted" style="margin-top:1rem">{{ 'customer.login.create' | t }} · <a href="{{ routes.account_register_url }}" class="link-underline">{{ 'customer.register.title' | t }}</a></p>
+    </div>
+
+    <div id="RecoverPassword" hidden>
+      <h1 class="h2 text-center">{{ 'customer.login.forgot' | t }}</h1>
+      {%- form 'recover_customer_password', class: 'stack surface', style: 'padding:2rem;margin-top:1.5rem' -%}
+        {%- if form.posted_successfully? -%}<p style="color:var(--accent)">We've sent you an email with a link to reset your password.</p>{%- endif -%}
+        <div class="field"><label for="RecoverEmail">{{ 'customer.login.email' | t }}</label><input id="RecoverEmail" type="email" name="email" required></div>
+        <button type="submit" class="button button--full" data-magnetic>Send reset link</button>
+        <a href="#login" class="link-underline text-center text-muted" style="font-size:.85rem" onclick="document.getElementById('RecoverPassword').hidden=true;document.getElementById('CustomerLogin').hidden=false;return false">← {{ 'customer.login.title' | t }}</a>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

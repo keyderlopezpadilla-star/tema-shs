@@ -1,0 +1,52 @@
+{%- comment -%} Customer account dashboard: orders + details. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="flex items-center justify-between" data-reveal="fade-up">
+      <h1 class="h2" style="margin:0">{{ 'customer.account.title' | t }}</h1>
+      <a href="{{ routes.account_logout_url }}" class="button button--secondary">{{ 'customer.account.logout' | t }}</a>
+    </div>
+
+    <div class="grid" style="grid-template-columns:2fr 1fr;gap:2rem;margin-top:2rem;align-items:start">
+      <div>
+        <h2 class="h3">{{ 'customer.account.orders' | t }}</h2>
+        {%- if customer.orders.size > 0 -%}
+          <div class="surface" style="overflow:hidden;margin-top:1rem">
+            <table style="width:100%;border-collapse:collapse">
+              <thead><tr style="text-align:left;border-bottom:1px solid var(--border)">
+                <th style="padding:.85rem 1rem">{{ 'customer.orders.order_number' | t }}</th>
+                <th style="padding:.85rem 1rem">{{ 'customer.orders.date' | t }}</th>
+                <th style="padding:.85rem 1rem">{{ 'customer.orders.payment_status' | t }}</th>
+                <th style="padding:.85rem 1rem">{{ 'customer.orders.total' | t }}</th>
+              </tr></thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr style="border-bottom:1px solid var(--border)">
+                    <td style="padding:.85rem 1rem"><a href="{{ order.customer_url }}" class="link-underline">{{ order.name }}</a></td>
+                    <td style="padding:.85rem 1rem">{{ order.created_at | date: '%b %d, %Y' }}</td>
+                    <td style="padding:.85rem 1rem"><span class="badge badge--new">{{ order.financial_status_label }}</span></td>
+                    <td style="padding:.85rem 1rem">{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- else -%}
+          <p class="text-muted" style="margin-top:1rem">{{ 'customer.account.no_orders' | t }}</p>
+        {%- endif -%}
+      </div>
+
+      <aside class="surface" style="padding:1.5rem">
+        <h2 class="h4">{{ 'customer.account.details' | t }}</h2>
+        <p style="margin-top:.75rem">{{ customer.name }}</p>
+        <p class="text-muted">{{ customer.email }}</p>
+        {%- if customer.default_address -%}
+          <div class="text-muted" style="margin-top:1rem;font-size:.9rem">{{ customer.default_address | format_address }}</div>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="button button--secondary button--full" style="margin-top:1rem">{{ 'customer.account.addresses' | t }}</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

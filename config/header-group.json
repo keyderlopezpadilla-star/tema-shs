@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a1": { "type": "announcement", "settings": { "text": "Free express shipping over $100 \u2014 worldwide" } },
+        "a2": { "type": "announcement", "settings": { "text": "30-day returns \u00b7 Members get early access" } }
+      },
+      "block_order": ["a1", "a2"],
+      "settings": { "autorotate": true, "speed": 5 }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "sticky": true, "enable_predictive_search": true }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

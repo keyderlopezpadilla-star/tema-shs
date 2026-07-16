@@ -1,0 +1,54 @@
+{%- comment -%}
+  Variant picker: pills / swatches per option + hidden variant JSON for JS.
+  Emits variant data with price_html + featured_media_id for live updates.
+  Params: product
+{%- endcomment -%}
+<variant-selector class="variant-options" data-section>
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign is_color = false
+        if option.name contains 'Color' or option.name contains 'Colour'
+          assign is_color = true
+        endif
+      -%}
+      <div class="variant-option" data-option-position="{{ option.position }}">
+        <div class="flex items-center justify-between">
+          <span class="field" style="font-weight:600">{{ option.name }}</span>
+          <span class="text-muted" data-option-selected>{{ option.selected_value }}</span>
+        </div>
+        <div class="variant-option__values" role="radiogroup" aria-label="{{ option.name }}">
+          {%- for value in option.values -%}
+            {%- assign input_id = 'opt-' | append: option.position | append: '-' | append: forloop.index -%}
+            {%- if is_color -%}
+              <label class="variant-swatch" title="{{ value }}" style="{% if value.swatch.image %}background-image:url({{ value.swatch.image | image_url: width: 80 }});background-size:cover{% elsif value.swatch.color %}background:{{ value.swatch.color }}{% else %}background:{{ value | downcase | split: ' ' | last }}{% endif %}">
+                <input type="radio" id="{{ input_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                <span class="visually-hidden">{{ value }}</span>
+              </label>
+            {%- else -%}
+              <label class="variant-pill">
+                <input type="radio" id="{{ input_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                <span>{{ value }}</span>
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endunless -%}
+
+  <script type="application/json" data-variant-json>
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "available": {{ variant.available }},
+          "options": {{ variant.options | json }},
+          "price": {{ variant.price }},
+          "price_html": {{ variant.price | money | json }},
+          "featured_media_id": {{ variant.featured_media.id | default: 'null' }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</variant-selector>

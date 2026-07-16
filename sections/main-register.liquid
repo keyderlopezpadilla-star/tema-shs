@@ -1,0 +1,20 @@
+{%- comment -%} Customer registration. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width" style="max-width:440px">
+    <h1 class="h2 text-center" data-reveal="fade-up">{{ 'customer.register.title' | t }}</h1>
+    {%- form 'create_customer', class: 'stack surface', style: 'padding:2rem;margin-top:1.5rem' -%}
+      {%- if form.errors -%}<p style="color:#f472b6">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="grid grid-2">
+        <div class="field"><label for="RegFirst">{{ 'customer.register.first_name' | t }}</label><input id="RegFirst" type="text" name="customer[first_name]"></div>
+        <div class="field"><label for="RegLast">{{ 'customer.register.last_name' | t }}</label><input id="RegLast" type="text" name="customer[last_name]"></div>
+      </div>
+      <div class="field"><label for="RegEmail">{{ 'customer.login.email' | t }}</label><input id="RegEmail" type="email" name="customer[email]" required></div>
+      <div class="field"><label for="RegPassword">{{ 'customer.login.password' | t }}</label><input id="RegPassword" type="password" name="customer[password]" required></div>
+      <button type="submit" class="button button--full button--lg" data-magnetic>{{ 'customer.register.submit' | t }}</button>
+      <p class="text-center text-muted" style="font-size:.85rem"><a href="{{ routes.account_login_url }}" class="link-underline">← {{ 'customer.login.title' | t }}</a></p>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

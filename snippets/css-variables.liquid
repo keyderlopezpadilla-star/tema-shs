@@ -1,0 +1,85 @@
+{%- comment -%}
+  Renders the global CSS custom properties derived from theme settings.
+  Included once in <head>. Provides light/dark tokens, scales and motion vars.
+{%- endcomment -%}
+{%- liquid
+  assign s = settings
+  assign anim_speed = s.animation_speed | divided_by: 100.0
+-%}
+<style>
+  :root {
+    --page-width: {{ s.page_width }}px;
+    --section-spacing: {{ s.section_spacing }}px;
+    --grid-gap: {{ s.grid_gap }}px;
+    --radius: {{ s.corner_radius }}px;
+    --radius-sm: {{ s.corner_radius | divided_by: 2 }}px;
+    --radius-pill: 999px;
+
+    --accent: {{ s.accent }};
+    --accent-contrast: {{ s.accent_contrast }};
+    --aurora: {{ s.aurora_gradient }};
+
+    --heading-scale: {{ s.heading_scale | divided_by: 100.0 }};
+    --body-scale: {{ s.body_scale | divided_by: 100.0 }};
+    --heading-weight: {{ s.heading_weight }};
+
+    --font-heading: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --font-body: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+
+    --anim-speed: {{ anim_speed }};
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: calc(0.2s / var(--anim-speed));
+    --dur: calc(0.5s / var(--anim-speed));
+    --dur-slow: calc(0.9s / var(--anim-speed));
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,0.20);
+    --header-height: 72px;
+  }
+
+  :root, [data-theme="light"] {
+    --bg: {{ s.light_bg }};
+    --surface: {{ s.light_surface }};
+    --text: {{ s.light_text }};
+    --text-muted: {{ s.light_text_muted }};
+    --border: {{ s.light_border }};
+    --glass-bg: rgba(255,255,255,0.62);
+    --glass-border: rgba(255,255,255,0.5);
+    --overlay: rgba(10,10,11,0.5);
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --bg: {{ s.dark_bg }};
+    --surface: {{ s.dark_surface }};
+    --text: {{ s.dark_text }};
+    --text-muted: {{ s.dark_text_muted }};
+    --border: {{ s.dark_border }};
+    --glass-bg: rgba(20,20,26,0.55);
+    --glass-border: rgba(255,255,255,0.08);
+    --overlay: rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+
+  {%- if s.color_scheme_mode == 'auto' -%}
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: {{ s.dark_bg }};
+      --surface: {{ s.dark_surface }};
+      --text: {{ s.dark_text }};
+      --text-muted: {{ s.dark_text_muted }};
+      --border: {{ s.dark_border }};
+      --glass-bg: rgba(20,20,26,0.55);
+      --glass-border: rgba(255,255,255,0.08);
+      --overlay: rgba(0,0,0,0.6);
+      color-scheme: dark;
+    }
+  }
+  {%- endif -%}
+
+  {%- if s.uppercase_headings -%}
+  h1, h2, h3, .h1, .h2, .h3 { text-transform: uppercase; letter-spacing: -0.01em; }
+  {%- endif -%}
+</style>

@@ -1,0 +1,45 @@
+{%- comment -%} Testimonials cards. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header section-header--center">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal="fade-up">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2" data-reveal="fade-up">{{ section.settings.title }}</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for block in section.blocks -%}
+        <figure class="surface" style="padding:2rem;display:flex;flex-direction:column;gap:1rem" data-reveal="fade-up" data-reveal-delay="{{ forloop.index0 | times: 100 }}" {{ block.shopify_attributes }}>
+          <div class="rating__stars" aria-hidden="true" style="--pct:{{ block.settings.rating | times: 20 }}%;font-size:1.1rem">★★★★★</div>
+          <blockquote style="font-size:1.1rem;font-weight:500">{{ block.settings.quote }}</blockquote>
+          <figcaption class="flex items-center gap-sm mt-auto">
+            {%- if block.settings.avatar != blank -%}<img src="{{ block.settings.avatar | image_url: width: 88 }}" alt="{{ block.settings.author | escape }}" width="44" height="44" style="border-radius:50%;width:44px;height:44px;object-fit:cover" loading="lazy">{%- endif -%}
+            <div><strong>{{ block.settings.author }}</strong>{% if block.settings.role != blank %}<div class="text-muted" style="font-size:.85rem">{{ block.settings.role }}</div>{% endif %}</div>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Loved by thousands" },
+    { "type": "text", "id": "title", "label": "Title", "default": "What our customers say" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Genuinely the best purchase I've made this year. Fast shipping and stunning quality." },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar" },
+        { "type": "text", "id": "author", "label": "Author", "default": "Alex Rivera" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Verified buyer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials", "blocks": [ {"type":"testimonial"}, {"type":"testimonial"}, {"type":"testimonial"} ] }]
+}
+{% endschema %}

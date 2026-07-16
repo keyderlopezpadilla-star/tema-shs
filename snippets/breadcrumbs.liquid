@@ -1,0 +1,38 @@
+{%- comment -%} Accessible breadcrumbs with BreadcrumbList JSON-LD. {%- endcomment -%}
+{%- if settings.enable_breadcrumbs and request.page_type != 'index' -%}
+  <nav class="breadcrumbs text-muted" aria-label="Breadcrumb" style="font-size:.85rem;margin-bottom:1rem">
+    <ol role="list" class="flex items-center gap-sm" style="flex-wrap:wrap">
+      <li><a href="{{ routes.root_url }}" class="link-underline">Home</a></li>
+      {%- case request.page_type -%}
+        {%- when 'product' -%}
+          {%- if collection -%}<li aria-hidden="true">/</li><li><a href="{{ collection.url }}" class="link-underline">{{ collection.title }}</a></li>{%- endif -%}
+          <li aria-hidden="true">/</li><li aria-current="page">{{ product.title }}</li>
+        {%- when 'collection' -%}
+          <li aria-hidden="true">/</li><li aria-current="page">{{ collection.title }}</li>
+        {%- when 'article' -%}
+          <li aria-hidden="true">/</li><li><a href="{{ blog.url }}" class="link-underline">{{ blog.title }}</a></li>
+          <li aria-hidden="true">/</li><li aria-current="page">{{ article.title }}</li>
+        {%- when 'page' -%}
+          <li aria-hidden="true">/</li><li aria-current="page">{{ page.title }}</li>
+        {%- when 'blog' -%}
+          <li aria-hidden="true">/</li><li aria-current="page">{{ blog.title }}</li>
+        {%- else -%}
+          <li aria-hidden="true">/</li><li aria-current="page">{{ page_title }}</li>
+      {%- endcase -%}
+    </ol>
+  </nav>
+  {%- if settings.enable_json_ld -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | append: routes.root_url | json }} }
+        {%- if request.page_type == 'product' and collection %}, { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }, { "@type": "ListItem", "position": 3, "name": {{ product.title | json }} }
+        {%- elsif request.page_type == 'product' %}, { "@type": "ListItem", "position": 2, "name": {{ product.title | json }} }
+        {%- elsif request.page_type == 'collection' %}, { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }} }{% endif -%}
+      ]
+    }
+    </script>
+  {%- endif -%}
+{%- endif -%}

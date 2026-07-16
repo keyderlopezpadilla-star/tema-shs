@@ -1,0 +1,21 @@
+# Shopify Theme Check configuration
+# https://shopify.dev/docs/themes/tools/theme-check
+extends: theme-check:recommended
+
+ignore:
+  - node_modules/**
+  - docs/**
+
+# The theme intentionally loads Three.js/GSAP/Lenis from a CDN via import maps
+# (zero build step), and uses small inline scripts to register per-section custom
+# elements. These checks are relaxed to reflect that architecture.
+RemoteAsset:
+  enabled: false
+ParserBlockingScript:
+  enabled: false
+AssetSizeJavaScript:
+  enabled: true
+  threshold_in_bytes: 100000
+AssetSizeCSS:
+  enabled: true
+  threshold_in_bytes: 100000

@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "groups": {
+      "appearance": "Appearance",
+      "colors": "Colors",
+      "typography": "Typography",
+      "layout": "Layout",
+      "motion": "Motion & 3D",
+      "product_card": "Product cards",
+      "cart": "Cart",
+      "social": "Social media",
+      "seo": "SEO"
+    },
+    "appearance": {
+      "mode": {
+        "label": "Default color mode",
+        "auto": "Auto (system)",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "enable_toggle": "Show theme toggle in header",
+      "favicon": "Favicon"
+    },
+    "colors": {
+      "light_header": "Light mode",
+      "dark_header": "Dark mode",
+      "brand_header": "Brand",
+      "background": "Background",
+      "surface": "Surface",
+      "text": "Text",
+      "text_muted": "Muted text",
+      "border": "Border",
+      "accent": "Accent",
+      "accent_contrast": "Accent contrast text",
+      "aurora_gradient": "Aurora gradient"
+    },
+    "typography": {
+      "heading_font": "Heading font",
+      "body_font": "Body font",
+      "heading_scale": "Heading scale",
+      "body_scale": "Body scale",
+      "heading_weight": "Heading weight",
+      "uppercase_headings": "Uppercase headings"
+    },
+    "layout": {
+      "page_width": "Page width",
+      "section_spacing": "Section spacing",
+      "grid_gap": "Grid gap",
+      "corner_radius": "Corner radius"
+    },
+    "motion": {
+      "enable_animations": "Enable scroll animations",
+      "enable_animations_info": "Reveal, parallax and counter effects. Respects reduced-motion.",
+      "enable_smooth_scroll": "Enable smooth scrolling",
+      "enable_3d": "Enable 3D / WebGL effects",
+      "enable_3d_info": "Automatically disabled on low-power devices.",
+      "enable_magnetic": "Magnetic buttons",
+      "animation_speed": "Animation speed",
+      "reveal_style": "Reveal style"
+    },
+    "product_card": {
+      "image_ratio": "Image ratio",
+      "secondary_image": "Show second image on hover",
+      "show_vendor": "Show vendor",
+      "show_rating": "Show rating",
+      "quick_add": "Enable quick add",
+      "swatches": "Show color swatches"
+    },
+    "cart": {
+      "type": "Cart type",
+      "free_shipping_bar": "Show free shipping progress bar",
+      "free_shipping_threshold": "Free shipping threshold",
+      "show_upsells": "Show cart recommendations",
+      "enable_notes": "Enable order notes"
+    },
+    "seo": {
+      "json_ld": "Enable JSON-LD structured data",
+      "breadcrumbs": "Enable breadcrumbs",
+      "og_image": "Default social share image"
+    }
+  }
+}

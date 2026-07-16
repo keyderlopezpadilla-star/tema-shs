@@ -1,0 +1,31 @@
+{%- comment -%} Collection hero banner with title, description, image. {%- endcomment -%}
+<section class="collection-banner {% if section.settings.show_image and collection.image %}has-image{% endif %}" data-section-id="{{ section.id }}">
+  {%- if section.settings.show_image and collection.image -%}
+    <div class="collection-banner__media" data-parallax="0.1" style="position:absolute;inset:0;z-index:0">
+      {% render 'responsive-image', image: collection.image, sizes: '100vw', loading: 'eager' %}
+      <div style="position:absolute;inset:0;background:linear-gradient(var(--overlay),var(--overlay))"></div>
+    </div>
+  {%- endif -%}
+  <div class="page-width" style="position:relative;z-index:1;padding-block:clamp(2.5rem,6vw,5rem)">
+    {% render 'breadcrumbs' %}
+    <h1 class="h1 {% if section.settings.show_image and collection.image %}gradient-text{% endif %}" data-reveal="fade-up" {% if section.settings.show_image and collection.image %}style="color:#fff"{% endif %}>{{ collection.title }}</h1>
+    {%- if collection.description != blank and section.settings.show_description -%}
+      <div class="text-muted" style="max-width:60ch;margin-top:1rem;{% if section.settings.show_image and collection.image %}color:rgba(255,255,255,.85){% endif %}" data-reveal="fade-up" data-reveal-delay="80">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+<style>
+  .collection-banner { position:relative; overflow:hidden; }
+  .collection-banner.has-image { min-height:clamp(280px,40vh,440px); display:flex; align-items:flex-end; }
+  .collection-banner__media img { width:100%;height:100%;object-fit:cover; }
+</style>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true }
+  ]
+}
+{% endschema %}

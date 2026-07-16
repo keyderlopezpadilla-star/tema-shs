@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "New season",
+        "title": "The future, beautifully engineered.",
+        "subtitle": "Premium products with an experience to match. Designed for people who notice the details.",
+        "gradient_title": true,
+        "button_label": "Shop now",
+        "button_label_2": "Explore",
+        "enable_webgl": true,
+        "shape": "ico",
+        "show_scroll_hint": true
+      }
+    },
+    "logos": {
+      "type": "logo-list",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "name": "VOGUE" } },
+        "l2": { "type": "logo", "settings": { "name": "WIRED" } },
+        "l3": { "type": "logo", "settings": { "name": "GQ" } },
+        "l4": { "type": "logo", "settings": { "name": "FORBES" } },
+        "l5": { "type": "logo", "settings": { "name": "TECHCRUNCH" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": { "title": "As featured in", "speed": 30 }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": { "eyebrow": "Curated", "title": "Best sellers", "product_limit": 8, "columns": 4, "show_view_all": true }
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": {} },
+        "c2": { "type": "collection", "settings": {} },
+        "c3": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": { "eyebrow": "Browse", "title": "Shop by category", "columns": 3, "ratio": "3/4" }
+    },
+    "image_text": {
+      "type": "image-with-text",
+      "settings": { "eyebrow": "Craft", "title": "Designed to be noticed.", "image_position": "left", "ratio": "4/5" }
+    },
+    "stats": {
+      "type": "stats",
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "value": "120000", "suffix": "+", "label": "Happy customers" } },
+        "s2": { "type": "stat", "settings": { "value": "4.9", "suffix": "/5", "label": "Average rating" } },
+        "s3": { "type": "stat", "settings": { "value": "48", "suffix": "h", "label": "Avg. delivery" } },
+        "s4": { "type": "stat", "settings": { "value": "30", "label": "Day returns" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": { "glass": true }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": {} },
+        "t2": { "type": "testimonial", "settings": { "quote": "The unboxing alone felt premium. Quality exceeded every expectation.", "author": "Jordan Lee" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "Fast, flawless, and gorgeous. My new favourite store.", "author": "Sam Okafor" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "eyebrow": "Loved by thousands", "title": "What our customers say" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f1": { "type": "faq", "settings": {} },
+        "f2": { "type": "faq", "settings": { "question": "What is your return policy?", "answer": "<p>30-day hassle-free returns on all orders.</p>" } },
+        "f3": { "type": "faq", "settings": { "question": "Do you ship worldwide?", "answer": "<p>Yes, we ship to over 100 countries with tracked delivery.</p>" } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": { "eyebrow": "Help", "title": "Frequently asked questions", "open_first": true }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "eyebrow": "Stay in the loop", "title": "Join the inner circle" }
+    }
+  },
+  "order": ["hero", "logos", "featured", "collections", "image_text", "stats", "testimonials", "faq", "newsletter"]
+}

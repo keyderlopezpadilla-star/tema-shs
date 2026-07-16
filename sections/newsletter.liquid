@@ -1,0 +1,32 @@
+{%- comment -%} Newsletter CTA with aurora gradient panel. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="relative overflow-hidden rounded noise text-center" data-reveal="scale" style="padding:clamp(3rem,7vw,6rem) 1.5rem;background:var(--aurora)">
+      <div style="position:relative;z-index:2;max-width:620px;margin-inline:auto;color:#fff">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" style="justify-content:center;color:rgba(255,255,255,.8)">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="h1" style="color:#fff;margin:.5rem 0 1rem">{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}<p style="color:rgba(255,255,255,.9);font-size:1.1rem;margin-bottom:1.75rem">{{ section.settings.text }}</p>{%- endif -%}
+        {% form 'customer', class: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="flex gap-sm" style="max-width:460px;margin-inline:auto">
+            <input type="email" name="contact[email]" placeholder="{{ 'general.newsletter.placeholder' | t }}" required aria-label="{{ 'general.newsletter.label' | t }}" style="background:rgba(255,255,255,.9);color:#111;border:none">
+            <button type="submit" class="button" style="background:#0a0a0b;color:#fff" data-magnetic>{{ 'general.newsletter.button' | t }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}<p style="margin-top:1rem;color:#fff">{{ 'general.newsletter.success' | t }}</p>{%- endif -%}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Stay in the loop" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Join the inner circle" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Early access to drops, members-only pricing, zero spam." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

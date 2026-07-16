@@ -1,0 +1,56 @@
+{%- comment -%} Grid of collection cards with hover zoom. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header section-header--center">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal="fade-up">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2" data-reveal="fade-up">{{ section.settings.title }}</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat({{ section.settings.columns }},1fr)">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        <a href="{{ col.url | default: '#' }}" class="collection-card relative overflow-hidden rounded" style="aspect-ratio:{{ section.settings.ratio }};display:block" data-reveal="scale" data-reveal-delay="{{ forloop.index0 | times: 80 }}" {{ block.shopify_attributes }}>
+          {%- assign img = block.settings.image | default: col.featured_image -%}
+          {%- if img != blank -%}
+            {% render 'responsive-image', image: img, sizes: '(min-width:990px) 33vw, 100vw', class: 'collection-card__img' %}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+          <div class="collection-card__overlay" style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:1.5rem;background:linear-gradient(transparent 40%, rgba(0,0,0,.6))">
+            <div>
+              <h3 class="h3" style="color:#fff;margin:0">{{ block.settings.title | default: col.title }}</h3>
+              <span class="link-underline" style="color:#fff">Shop now {% render 'icon', name: 'arrow-right' %}</span>
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<style>
+  .collection-card__img { width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out); }
+  .collection-card:hover .collection-card__img { transform:scale(1.06); }
+</style>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Browse" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop by category" },
+    { "type": "range", "id": "columns", "label": "Columns", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "select", "id": "ratio", "label": "Card ratio", "options": [ {"value":"1/1","label":"Square"}, {"value":"3/4","label":"Portrait"}, {"value":"4/3","label":"Landscape"} ], "default": "3/4" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Custom image" },
+        { "type": "text", "id": "title", "label": "Custom title" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection list", "blocks": [ { "type": "collection" }, { "type": "collection" }, { "type": "collection" } ] }]
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+{%- comment -%} Immersive hero with optional Three.js floating scene + parallax. {%- endcomment -%}
+<section class="hero noise" data-section-id="{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    <div class="hero__canvas" data-parallax="0.12" style="background:{% if section.settings.overlay_opacity > 0 %}linear-gradient(var(--overlay),var(--overlay)),{% endif %}center/cover url({{ section.settings.image | image_url: width: 2400 }})"></div>
+  {%- elsif section.settings.enable_webgl -%}
+    <hero-scene class="hero__canvas" data-shape="{{ section.settings.shape }}" aria-hidden="true"></hero-scene>
+  {%- endif -%}
+
+  <div class="page-width">
+    <div class="hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow" data-reveal="fade-up">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="hero__title h0 {% if section.settings.gradient_title %}gradient-text{% endif %}" data-reveal="fade-up" data-reveal-delay="80">{{ section.settings.title }}</h1>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="text-muted" style="font-size:1.15rem;max-width:34rem" data-reveal="fade-up" data-reveal-delay="160">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <div class="hero__actions" data-reveal="fade-up" data-reveal-delay="240">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="button button--lg" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-right' %}</a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a href="{{ section.settings.button_link_2 }}" class="button button--lg button--secondary" data-magnetic>{{ section.settings.button_label_2 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_scroll_hint -%}
+    <div class="hero__scroll-hint" aria-hidden="true">Scroll</div>
+  {%- endif -%}
+</section>
+
+{%- if section.settings.enable_webgl and section.settings.image == blank -%}
+<script type="module">
+  if (window.Aurora?.settings?.webgl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !customElements.get('hero-scene')) {
+    customElements.define('hero-scene', class extends HTMLElement {
+      async connectedCallback() {
+        try {
+          const THREE = await import('three');
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#6d5efc';
+          const w = () => this.clientWidth, h = () => this.clientHeight || 600;
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(50, w() / h(), 0.1, 100);
+          camera.position.z = 6;
+          const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+          renderer.setSize(w(), h());
+          this.appendChild(renderer.domElement);
+          const geo = this.dataset.shape === 'torus'
+            ? new THREE.TorusKnotGeometry(1.4, 0.42, 180, 32)
+            : new THREE.IcosahedronGeometry(1.9, 1);
+          const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(accent), roughness: 0.18, metalness: 0.65, flatShading: this.dataset.shape !== 'torus' });
+          const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+          const l1 = new THREE.PointLight(0x22d3ee, 60); l1.position.set(5, 5, 5); scene.add(l1);
+          const l2 = new THREE.PointLight(0xf472b6, 40); l2.position.set(-5, -3, 4); scene.add(l2);
+          let mx = 0, my = 0;
+          addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); }, { passive: true });
+          addEventListener('resize', () => { renderer.setSize(w(), h()); camera.aspect = w() / h(); camera.updateProjectionMatrix(); });
+          const clock = new THREE.Clock();
+          const loop = () => { const t = clock.getElapsedTime(); mesh.rotation.x = t * 0.15 + my * 0.6; mesh.rotation.y = t * 0.2 + mx * 0.8; mesh.position.y = Math.sin(t) * 0.15; renderer.render(scene, camera); requestAnimationFrame(loop); };
+          loop();
+        } catch (e) { this.style.display = 'none'; }
+      }
+    });
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New collection" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The future, beautifully engineered." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Premium products with an experience to match. Designed for people who notice the details." },
+    { "type": "checkbox", "id": "gradient_title", "label": "Gradient title", "default": true },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Primary link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "Explore" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary link" },
+    { "type": "header", "content": "Background" },
+    { "type": "image_picker", "id": "image", "label": "Background image (overrides 3D)" },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
+    { "type": "checkbox", "id": "enable_webgl", "label": "Enable 3D object", "default": true },
+    { "type": "select", "id": "shape", "label": "3D shape", "options": [ { "value": "ico", "label": "Crystal" }, { "value": "torus", "label": "Torus knot" } ], "default": "ico" },
+    { "type": "checkbox", "id": "show_scroll_hint", "label": "Show scroll hint", "default": true }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

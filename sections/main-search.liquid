@@ -1,0 +1,39 @@
+{%- comment -%} Search results page. {%- endcomment -%}
+{%- paginate search.results by 24 -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="stack" style="max-width:640px">
+      <h1 class="h1" data-reveal="fade-up">{{ 'general.search.search' | t }}</h1>
+      <div class="flex gap-sm">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}">
+        <button type="submit" class="button" data-magnetic>{% render 'icon', name: 'search' %}</button>
+      </div>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="text-muted" style="margin:1.5rem 0">
+        {%- if search.results.size > 0 -%}{{ 'general.search.results_for' | t: terms: search.terms }} ({{ search.results_count }}){%- else -%}{{ 'general.search.no_results' | t: terms: search.terms }}{%- endif -%}
+      </p>
+      {%- if search.results.size > 0 -%}
+        <div class="card-grid" style="--cols:4" data-product-grid>
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, reveal: true, index: forloop.index0 %}
+            {%- else -%}
+              <a href="{{ item.url }}" class="surface" style="padding:1.5rem;display:block" data-reveal="fade-up">
+                <span class="eyebrow">{{ item.object_type }}</span>
+                <h3 class="h4" style="margin-top:.5rem">{{ item.title }}</h3>
+                {%- if item.content -%}<p class="text-muted" style="margin-top:.5rem">{{ item.content | strip_html | truncatewords: 24 }}</p>{%- endif -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

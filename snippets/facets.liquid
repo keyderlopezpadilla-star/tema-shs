@@ -1,0 +1,68 @@
+{%- comment -%}
+  Storefront filtering + sorting UI.
+  Params: results (collection or search), enable_filtering, enable_sorting
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+-%}
+<facet-filters class="facets-wrapper">
+  <form data-facet-form>
+    {%- if enable_filtering -%}
+      <div class="facets">
+        {%- for filter in results.filters -%}
+          <details class="facet-group relative">
+            <summary>{{ filter.label }}{% render 'icon', name: 'chevron-down' %}</summary>
+            <div class="facet-panel glass shadow-md">
+              {%- case filter.type -%}
+                {%- when 'price_range' -%}
+                  <div class="flex gap-sm">
+                    <label class="field">{{ 'sections.collection.price_from' | t }}
+                      <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}" min="0" max="{{ filter.range_max | money_without_currency | round }}" placeholder="0">
+                    </label>
+                    <label class="field">{{ 'sections.collection.price_to' | t }}
+                      <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}" min="0" max="{{ filter.range_max | money_without_currency | round }}" placeholder="{{ filter.range_max | money_without_currency | round }}">
+                    </label>
+                  </div>
+                {%- else -%}
+                  {%- for value in filter.values -%}
+                    <label>
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                      <span>{{ value.label }} <span class="text-muted">({{ value.count }})</span></span>
+                    </label>
+                  {%- endfor -%}
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- endfor -%}
+
+        {%- if enable_sorting -%}
+          <label class="facet-group" style="margin-left:auto">
+            <span class="visually-hidden">{{ 'sections.collection.sort_by' | t }}</span>
+            <select name="sort_by" data-sort>
+              {%- for option in results.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if results.filters != empty -%}
+      <div class="active-filters">
+        {%- for filter in results.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="active-filter" href="{{ value.url_to_remove }}">{{ value.label }} {% render 'icon', name: 'close' %}</a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' and filter.min_value.value != null or filter.max_value.value != null -%}
+            <a class="active-filter" href="{{ filter.url_to_remove }}">{{ filter.label }} {% render 'icon', name: 'close' %}</a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if results.filters != empty -%}
+          <a class="active-filter" href="{{ results.url | default: request.path }}">{{ 'sections.collection.clear_all' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <noscript><button type="submit" class="button button--secondary">{{ 'sections.collection.apply' | t }}</button></noscript>
+  </form>
+</facet-filters>

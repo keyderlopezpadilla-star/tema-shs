@@ -1,0 +1,12 @@
+{%- comment -%} 404 page. {%- endcomment -%}
+<section class="section text-center" data-section-id="{{ section.id }}" style="min-height:60vh;display:grid;place-items:center">
+  <div class="page-width stack" style="max-width:520px">
+    <div class="h0 gradient-text" data-reveal="scale">404</div>
+    <h1 class="h2" data-reveal="fade-up">{{ 'general.404.title' | t }}</h1>
+    <p class="text-muted" data-reveal="fade-up" data-reveal-delay="80">{{ 'general.404.subtext' | t }}</p>
+    <div data-reveal="fade-up" data-reveal-delay="160"><a href="{{ routes.root_url }}" class="button button--lg" data-magnetic>{{ 'general.404.link' | t }} {% render 'icon', name: 'arrow-right' %}</a></div>
+  </div>
+</section>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

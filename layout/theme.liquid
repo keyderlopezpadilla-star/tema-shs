@@ -1,0 +1,107 @@
+<!doctype html>
+<html
+  lang="{{ request.locale.iso_code }}"
+  {% if settings.color_scheme_mode != 'auto' %}data-theme="{{ settings.color_scheme_mode }}"{% endif %}
+  class="no-js"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.accent }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <script>
+      // Prevent flash of wrong theme + progressive enhancement flag.
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          var stored = localStorage.getItem('aurora-theme');
+          var mode = {{ settings.color_scheme_mode | json }};
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          } else if (mode === 'light' || mode === 'dark') {
+            document.documentElement.setAttribute('data-theme', mode);
+          }
+        } catch (e) {}
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('reduced-motion');
+        }
+      })();
+    </script>
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {% render 'meta-tags' %}
+
+    {%- comment -%} Map bare module specifiers to pinned CDN builds (no build step required). {%- endcomment -%}
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.mjs"
+      }
+    }
+    </script>
+
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ request.page_type | handle }}" data-cart-type="{{ settings.cart_type }}">
+    <a class="skip-link button" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    <aurora-scene id="AuroraBackground" class="aurora-bg" aria-hidden="true"></aurora-scene>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="content-for-layout" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% render 'cart-drawer' %}
+    {%- endif -%}
+
+    <div id="PredictiveSearchOverlay" class="search-overlay" hidden></div>
+
+    <script>
+      window.Aurora = {
+        settings: {
+          animations: {{ settings.enable_animations | json }},
+          smoothScroll: {{ settings.enable_smooth_scroll | json }},
+          webgl: {{ settings.enable_3d | json }},
+          magnetic: {{ settings.enable_magnetic_buttons | json }},
+          revealStyle: {{ settings.reveal_style | json }},
+          cartType: {{ settings.cart_type | json }},
+          freeShippingThreshold: {{ settings.cart_free_shipping_threshold | times: 100 | json }}
+        },
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        strings: {
+          addToCart: {{ 'sections.product.add_to_cart' | t | json }},
+          soldOut: {{ 'sections.product.sold_out' | t | json }},
+          freeShippingProgress: {{ 'sections.cart.free_shipping_progress' | t: amount: '[amount]' | json }},
+          freeShippingQualified: {{ 'sections.cart.free_shipping_qualified' | t | json }},
+          moneyFormat: {{ shop.money_format | json }}
+        }
+      };
+    </script>
+  </body>
+</html>

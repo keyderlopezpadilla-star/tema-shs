@@ -1,0 +1,21 @@
+{%- comment -%} Lists all collections. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
+    <div class="section-header"><h1 class="h1" data-reveal="fade-up">{{ section.settings.title | default: 'Collections' }}</h1></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}" class="collection-card relative overflow-hidden rounded" style="aspect-ratio:3/4;display:block" data-reveal="scale" data-reveal-delay="{{ forloop.index0 | modulo: 3 | times: 80 }}">
+          {%- if collection.featured_image -%}{% render 'responsive-image', image: collection.featured_image, sizes: '(min-width:990px) 33vw, 100vw', class: 'collection-card__img' %}{%- else -%}<div style="background:var(--surface);width:100%;height:100%"></div>{%- endif -%}
+          <div class="collection-card__overlay" style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:1.5rem;background:linear-gradient(transparent 40%,rgba(0,0,0,.6))">
+            <div><h3 class="h3" style="color:#fff;margin:0">{{ collection.title }}</h3><span class="text-muted" style="color:rgba(255,255,255,.8)">{{ collection.products_count }} products</span></div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<style>.collection-card__img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out)}.collection-card:hover .collection-card__img{transform:scale(1.06)}</style>
+{% schema %}
+{ "name": "Collections list", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "All collections" } ] }
+{% endschema %}

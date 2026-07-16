@@ -1,0 +1,44 @@
+{%- comment -%} Interactive FAQ accordion with FAQPage JSON-LD. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width" style="max-width:820px">
+    <div class="section-header section-header--center">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal="fade-up">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2" data-reveal="fade-up">{{ section.settings.title }}</h2>
+    </div>
+    <div class="accordion" data-reveal="fade-up">
+      {%- for block in section.blocks -%}
+        <details class="accordion__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="accordion__trigger">{{ block.settings.question }}<span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+          <div class="accordion__content">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if settings.enable_json_ld and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Frequently asked questions" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first item", "default": true }
+  ],
+  "blocks": [ { "type": "faq", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question", "default": "How fast is shipping?" }, { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Most orders ship within 24 hours with express delivery available.</p>" } ] } ],
+  "presets": [{ "name": "FAQ", "blocks": [ {"type":"faq"},{"type":"faq"},{"type":"faq"} ] }]
+}
+{% endschema %}

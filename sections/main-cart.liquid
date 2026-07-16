@@ -1,0 +1,69 @@
+{%- comment -%} Full cart page (used when cart_type = page, and as fallback). {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <h1 class="h1" data-reveal="fade-up">{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-form" style="margin-top:2rem">
+        <div class="grid" style="grid-template-columns:1.7fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start">
+          <div>
+            {%- if settings.cart_show_free_shipping_bar and settings.cart_free_shipping_threshold > 0 -%}
+              {%- assign threshold = settings.cart_free_shipping_threshold | times: 100 -%}
+              {%- assign remaining = threshold | minus: cart.total_price -%}
+              <div class="shipping-bar surface" data-shipping-bar style="padding:1.25rem;margin-bottom:1.5rem">
+                <p class="text-muted" style="font-size:.9rem;margin-bottom:.5rem" data-shipping-label>
+                  {%- if remaining > 0 -%}{{ 'sections.cart.free_shipping_progress' | t: amount: '' }}<strong>{{ remaining | money }}</strong>{%- else -%}{{ 'sections.cart.free_shipping_qualified' | t }}{%- endif -%}
+                </p>
+                <div class="shipping-bar__track"><div class="shipping-bar__fill" style="width:{% if remaining > 0 %}{{ cart.total_price | times: 100.0 | divided_by: threshold }}{% else %}100{% endif %}%"></div></div>
+              </div>
+            {%- endif -%}
+
+            {%- for item in cart.items -%}
+              <div class="cart-line" data-line-key="{{ item.key }}" style="grid-template-columns:100px 1fr auto">
+                <a href="{{ item.url }}">{% render 'responsive-image', image: item.image, sizes: '100px' %}</a>
+                <div>
+                  <a href="{{ item.url }}" class="link-underline" style="font-weight:600;font-size:1.05rem">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}<div class="text-muted" style="font-size:.85rem">{{ item.variant.title }}</div>{%- endunless -%}
+                  <div class="flex items-center gap-md" style="margin-top:.75rem">
+                    <div class="qty">
+                      <button type="button" data-qty-minus aria-label="Decrease">{% render 'icon', name: 'minus' %}</button>
+                      <input type="text" inputmode="numeric" value="{{ item.quantity }}" data-qty-input aria-label="{{ 'sections.cart.quantity' | t }}">
+                      <button type="button" data-qty-plus aria-label="Increase">{% render 'icon', name: 'plus' %}</button>
+                    </div>
+                    <button type="button" class="link-underline text-muted" data-line-remove style="font-size:.85rem">{{ 'sections.cart.remove' | t }}</button>
+                  </div>
+                </div>
+                <strong>{{ item.final_line_price | money }}</strong>
+              </div>
+            {%- endfor -%}
+
+            {%- if settings.cart_enable_notes -%}
+              <div class="field" style="margin-top:1.5rem">
+                <label for="CartPageNote">{{ 'sections.cart.note' | t }}</label>
+                <textarea id="CartPageNote" name="note" data-cart-note rows="3" placeholder="{{ 'sections.cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <aside class="surface" style="padding:1.75rem;position:sticky;top:calc(var(--header-height) + 1.5rem)">
+            <div class="flex items-center justify-between" style="margin-bottom:1rem">
+              <span class="text-muted">{{ 'sections.cart.subtotal' | t }}</span>
+              <strong class="h3" style="margin:0">{{ cart.total_price | money }}</strong>
+            </div>
+            <p class="text-muted" style="font-size:.82rem;margin-bottom:1.25rem">{{ 'sections.cart.taxes_and_shipping' | t }}</p>
+            <button type="submit" name="checkout" class="button button--full button--lg" data-magnetic>{{ 'sections.cart.checkout' | t }} {% render 'icon', name: 'arrow-right' %}</button>
+            {%- if additional_checkout_buttons -%}<div class="additional-checkout-buttons" style="margin-top:1rem">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+          </aside>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="text-center section" style="padding-block:4rem">
+        <p class="h3">{{ 'sections.cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button" style="margin-top:1rem">{{ 'sections.cart.empty_cta' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

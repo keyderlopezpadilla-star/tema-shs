@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu": { "type": "menu", "settings": { "menu": "footer", "heading": "Shop" } },
+        "text": { "type": "text", "settings": { "heading": "About", "text": "<p>Crafted for people who care about detail. Premium products, delivered fast.</p>" } },
+        "newsletter": { "type": "newsletter", "settings": { "heading": "Join the list", "text": "<p>Early drops, member pricing, no spam.</p>" } }
+      },
+      "block_order": ["text", "menu", "newsletter"],
+      "settings": { "show_social": true, "show_payment_icons": true, "show_theme_toggle": true }
+    }
+  },
+  "order": ["footer"]
+}

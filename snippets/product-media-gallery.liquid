@@ -1,0 +1,41 @@
+{%- comment -%}
+  Product media gallery: main stage + thumbnails. Supports image, video,
+  external_video, and model (3D / AR via <model-viewer>). Params: product
+{%- endcomment -%}
+{%- liquid
+  assign featured = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+-%}
+<product-gallery class="pdp__gallery">
+  <div class="pdp__main-media" data-gallery-main>
+    {%- for media in product.media -%}
+      <div data-media="{{ media.id }}" {% unless media.id == featured.id %}hidden{% endunless %}>
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {% render 'responsive-image', image: media.preview_image, sizes: '(min-width:990px) 55vw, 100vw', loading: forloop.first, fetchpriority: 'high' %}
+          {%- when 'video' -%}
+            {{ media | media_tag: image_size: '1200x', autoplay: false, loop: false, controls: true }}
+          {%- when 'external_video' -%}
+            {{ media | external_video_tag }}
+          {%- when 'model' -%}
+            {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true }}
+          {%- else -%}
+            {{ media | media_tag }}
+        {%- endcase -%}
+      </div>
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endfor -%}
+  </div>
+
+  {%- if product.media.size > 1 -%}
+    <div class="pdp__thumbs" role="list">
+      {%- for media in product.media -%}
+        <button type="button" class="pdp__thumb {% if media.id == featured.id %}is-active{% endif %}" data-gallery-thumb data-media-id="{{ media.id }}" aria-label="View media {{ forloop.index }}">
+          <img src="{{ media.preview_image | image_url: width: 160 }}" alt="" width="68" height="68" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="thumb-badge">{% render 'icon', name: 'play' %}</span>{%- endif -%}
+          {%- if media.media_type == 'model' -%}<span class="thumb-badge">3D</span>{%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</product-gallery>

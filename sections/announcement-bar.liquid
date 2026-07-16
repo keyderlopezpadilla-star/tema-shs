@@ -1,0 +1,52 @@
+{%- comment -%} Rotating announcement bar. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <aurora-announcement class="announcement-bar" {% if section.settings.autorotate %}data-autorotate="{{ section.settings.speed | times: 1000 }}"{% endif %}>
+    <div class="announcement-bar__track">
+      {%- for block in section.blocks -%}
+        <div class="announcement-slide" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{% endif -%}
+          {{ block.settings.text }}
+          {%- if block.settings.link != blank -%}</a>{% endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </aurora-announcement>
+{%- endif -%}
+
+<script>
+  if (!customElements.get('aurora-announcement')) {
+    customElements.define('aurora-announcement', class extends HTMLElement {
+      connectedCallback() {
+        const slides = Array.from(this.querySelectorAll('.announcement-slide'));
+        if (slides.length < 2 || !this.dataset.autorotate) return;
+        let i = 0;
+        setInterval(() => {
+          slides[i].hidden = true;
+          i = (i + 1) % slides.length;
+          slides[i].hidden = false;
+        }, parseInt(this.dataset.autorotate, 10) || 5000);
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "checkbox", "id": "autorotate", "label": "Auto-rotate", "default": true },
+    { "type": "range", "id": "speed", "label": "Rotation speed", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders over $100" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Announcement bar", "blocks": [{ "type": "announcement" }] }]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{%- comment -%} Customer address book (add / edit / delete). {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width" style="max-width:820px">
+    <a href="{{ routes.account_url }}" class="link-underline text-muted">← {{ 'customer.account.title' | t }}</a>
+    <h1 class="h2" style="margin:1rem 0" data-reveal="fade-up">{{ 'customer.account.addresses' | t }}</h1>
+
+    <details class="surface" style="padding:1.5rem;margin-bottom:1.5rem">
+      <summary style="cursor:pointer;font-weight:600">+ Add new address</summary>
+      {%- form 'customer_address', customer.new_address, class: 'stack', style: 'margin-top:1rem' -%}
+        <div class="grid grid-2">
+          <input type="text" name="address[first_name]" placeholder="First name">
+          <input type="text" name="address[last_name]" placeholder="Last name">
+        </div>
+        <input type="text" name="address[address1]" placeholder="Address">
+        <div class="grid grid-2">
+          <input type="text" name="address[city]" placeholder="City">
+          <input type="text" name="address[zip]" placeholder="ZIP / Postal code">
+        </div>
+        <div class="grid grid-2">
+          <input type="text" name="address[province]" placeholder="Province / State">
+          <input type="text" name="address[country]" placeholder="Country">
+        </div>
+        <input type="tel" name="address[phone]" placeholder="Phone">
+        <button type="submit" class="button" data-magnetic>Save address</button>
+      {%- endform -%}
+    </details>
+
+    <div class="stack">
+      {%- for address in customer.addresses -%}
+        <div class="surface" style="padding:1.5rem">
+          <div class="flex items-center justify-between">
+            <strong>{{ address.first_name }} {{ address.last_name }}</strong>
+            {%- if address == customer.default_address -%}<span class="badge badge--new">Default</span>{%- endif -%}
+          </div>
+          <div class="text-muted" style="margin-top:.5rem">{{ address | format_address }}</div>
+          <div class="flex gap-sm" style="margin-top:1rem">
+            <a href="{{ address.url }}" class="button button--secondary" style="padding:.5rem 1rem;font-size:.85rem">Edit</a>
+            <a href="{{ address.url }}" class="button button--ghost" style="padding:.5rem 1rem;font-size:.85rem;color:#f472b6" data-confirm-delete data-address-id="{{ address.id }}">Delete</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-confirm-delete]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!confirm('Delete this address?')) return;
+      const form = document.createElement('form');
+      form.method = 'post'; form.action = el.getAttribute('href');
+      form.innerHTML = '<input type="hidden" name="_method" value="delete">';
+      document.body.appendChild(form); form.submit();
+    });
+  });
+</script>
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

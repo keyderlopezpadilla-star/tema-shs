@@ -1,0 +1,12 @@
+{%- comment -%}
+  Slide-out AJAX cart drawer. Rendered once in theme.liquid.
+  Its inner markup is also re-rendered by the `cart-drawer` section on AJAX updates.
+{%- endcomment -%}
+<div id="CartDrawer" class="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <aside class="drawer__panel">
+    <div class="drawer__inner">
+      {% render 'cart-drawer-contents' %}
+    </div>
+  </aside>
+</div>

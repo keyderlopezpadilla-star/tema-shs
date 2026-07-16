@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "banner": { "type": "main-collection-banner", "settings": { "show_image": true, "show_description": true } },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": { "columns": 4, "per_page": 24, "enable_filtering": true, "enable_sorting": true, "pagination_type": "button" }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

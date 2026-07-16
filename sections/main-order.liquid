@@ -1,0 +1,38 @@
+{%- comment -%} Single order detail. {%- endcomment -%}
+<section class="section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <a href="{{ routes.account_url }}" class="link-underline text-muted">← {{ 'customer.account.title' | t }}</a>
+    <h1 class="h2" style="margin:1rem 0" data-reveal="fade-up">{{ 'customer.orders.order_number' | t }} {{ order.name }}</h1>
+    <p class="text-muted">{{ order.created_at | date: '%B %d, %Y' }}</p>
+
+    <div class="surface" style="overflow:hidden;margin-top:1.5rem">
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="text-align:left;border-bottom:1px solid var(--border)">
+          <th style="padding:.85rem 1rem">Product</th><th style="padding:.85rem 1rem">Qty</th><th style="padding:.85rem 1rem">Total</th>
+        </tr></thead>
+        <tbody>
+          {%- for line in order.line_items -%}
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:.85rem 1rem">{{ line.title }}</td>
+              <td style="padding:.85rem 1rem">{{ line.quantity }}</td>
+              <td style="padding:.85rem 1rem">{{ line.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2" style="padding:.85rem 1rem;text-align:right" class="text-muted">Subtotal</td><td style="padding:.85rem 1rem">{{ order.line_items_subtotal_price | money }}</td></tr>
+          <tr><td colspan="2" style="padding:.85rem 1rem;text-align:right" class="text-muted">Shipping</td><td style="padding:.85rem 1rem">{{ order.shipping_price | money }}</td></tr>
+          <tr><td colspan="2" style="padding:.85rem 1rem;text-align:right"><strong>Total</strong></td><td style="padding:.85rem 1rem"><strong>{{ order.total_price | money }}</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:1.5rem">
+      <div class="surface" style="padding:1.5rem"><h3 class="h4">Shipping address</h3><div class="text-muted" style="margin-top:.5rem">{{ order.shipping_address | format_address }}</div></div>
+      <div class="surface" style="padding:1.5rem"><h3 class="h4">Billing address</h3><div class="text-muted" style="margin-top:.5rem">{{ order.billing_address | format_address }}</div></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

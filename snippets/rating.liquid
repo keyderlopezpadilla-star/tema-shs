@@ -1,0 +1,15 @@
+{%- comment -%}
+  Star rating from product.metafields.reviews.rating (Shopify Product Reviews compatible).
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value
+  assign count = product.metafields.reviews.rating_count.value
+-%}
+{%- if rating != blank -%}
+  {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
+  <span class="rating" aria-label="{{ 'general.accessibility.star_reviews_info' | t: rating_value: rating.rating, rating_max: rating.scale_max }}">
+    <span class="rating__stars" style="--pct: {{ pct }}%" aria-hidden="true">★★★★★</span>
+    <span class="rating__count">({{ count | default: 0 }})</span>
+  </span>
+{%- endif -%}
