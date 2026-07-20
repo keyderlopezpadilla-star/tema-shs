@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Truck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
+import { SafeImage } from "@/components/SafeImage";
 
 export default function CartPage() {
   const { items, setQty, remove, subtotal, freeShippingThreshold, freeShippingRemaining } = useCart();
@@ -33,7 +33,7 @@ export default function CartPage() {
           {items.map((item) => (
             <div key={item.key} className="flex gap-4 border-b border-line py-5">
               <Link href={`/producto/${item.ref}`} className="relative h-28 w-24 flex-none overflow-hidden rounded-xl bg-paper-soft">
-                <Image src={item.image} alt={item.name} fill sizes="96px" className="object-cover" />
+                <SafeImage src={item.image} alt={item.name} fill sizes="96px" className="object-cover" />
               </Link>
               <div className="flex flex-1 flex-col">
                 <div className="flex justify-between gap-3">

@@ -27,6 +27,12 @@ export interface Product {
   images: string[];
   colors: ProductColor[];
   sizes: string[];
+  /** Whether the product can be purchased. Defaults to true when unknown. */
+  available: boolean;
+  /** Optional total stock units (informational). */
+  stock?: number;
+  /** Sizes that are temporarily out of stock. */
+  soldOutSizes: string[];
   badges: string[];
   rating: number;
   reviews: number;

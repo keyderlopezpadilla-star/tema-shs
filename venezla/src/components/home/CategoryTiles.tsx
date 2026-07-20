@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@/lib/types";
 import { Reveal } from "@/components/Reveal";
+import { SafeImage } from "@/components/SafeImage";
 
 export function CategoryTiles({ categories }: { categories: Category[] }) {
   const list = categories.slice(0, 6);
@@ -22,7 +22,7 @@ export function CategoryTiles({ categories }: { categories: Category[] }) {
               className="group relative block overflow-hidden rounded-2xl"
             >
               <div className="aspect-[4/5] sm:aspect-[16/11]">
-                <Image
+                <SafeImage
                   src={c.image}
                   alt={c.name}
                   width={1200}

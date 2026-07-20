@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Lock, CheckCircle2, CreditCard, Truck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { Logo } from "@/components/Logo";
+import { SafeImage } from "@/components/SafeImage";
 
 export default function CheckoutPage() {
   const { items, subtotal, freeShippingRemaining, clear } = useCart();
@@ -109,7 +109,7 @@ export default function CheckoutPage() {
               {items.map((item) => (
                 <div key={item.key} className="flex items-center gap-3">
                   <div className="relative h-16 w-14 flex-none overflow-hidden rounded-lg bg-paper-soft">
-                    <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
+                    <SafeImage src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
                     <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-ink text-[11px] text-white">
                       {item.qty}
                     </span>

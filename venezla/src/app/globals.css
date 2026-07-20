@@ -28,6 +28,16 @@
 
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    image-rendering: -webkit-optimize-contrast;
   }
 
   :focus-visible {
@@ -42,7 +52,11 @@
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
-      transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+      transition-all duration-300 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40;
+    will-change: transform;
+  }
+  .btn-primary:hover, .btn-brand:hover {
+    @apply -translate-y-0.5;
   }
   .btn-primary {
     @apply btn bg-ink text-white hover:bg-brand hover:shadow-lift;

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Minus, Plus, ShoppingBag, Star, Truck, RotateCcw, ShieldCheck, ChevronDown, Check } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Star, Truck, RotateCcw, ShieldCheck, ChevronDown, Check, CircleCheck, CircleSlash } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { money, discountPct } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/cn";
+import { SafeImage } from "@/components/SafeImage";
 
 export function ProductDetail({ product }: { product: Product }) {
   const { add } = useCart();
@@ -18,10 +18,21 @@ export function ProductDetail({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
 
   const pct = discountPct(product.price, product.compareAtPrice);
+  const soldOutSizes = product.soldOutSizes ?? [];
+
+  // Availability: available unless the product is flagged unavailable, or the
+  // chosen size is sold out. A product with no sizes is buyable if available.
+  const selectedSizeSoldOut = Boolean(size) && soldOutSizes.includes(size);
+  const canBuy = product.available && !selectedSizeSoldOut;
 
   function handleAdd() {
+    if (!product.available) return;
     if (product.sizes.length > 0 && !size) {
       setError("Selecciona una talla");
+      return;
+    }
+    if (selectedSizeSoldOut) {
+      setError("Esa talla está agotada");
       return;
     }
     setError("");
@@ -41,26 +52,27 @@ export function ProductDetail({ product }: { product: Product }) {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
       {/* Gallery */}
-      <div className="grid gap-4 sm:grid-cols-[80px_1fr]">
+      <div className="grid gap-4 sm:grid-cols-[84px_1fr] lg:sticky lg:top-24 lg:self-start">
         <div className="order-2 flex gap-3 sm:order-1 sm:flex-col">
           {product.images.map((src, i) => (
             <button
               key={i}
               onClick={() => setActiveImage(i)}
+              aria-label={`Ver imagen ${i + 1}`}
               className={cn(
-                "relative h-20 w-16 flex-none overflow-hidden rounded-xl border-2 transition sm:w-full",
-                activeImage === i ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"
+                "relative h-20 w-16 flex-none overflow-hidden rounded-2xl border-2 transition sm:w-full",
+                activeImage === i ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
               )}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <SafeImage src={src} alt="" fill sizes="84px" className="object-cover" />
             </button>
           ))}
         </div>
         <div className="order-1 sm:order-2">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper-soft">
-            <Image
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-paper-soft">
+            <SafeImage
               src={product.images[activeImage]}
               alt={product.name}
               fill
@@ -68,11 +80,14 @@ export function ProductDetail({ product }: { product: Product }) {
               sizes="(min-width:1024px) 45vw, 100vw"
               className="object-cover"
             />
-            {pct && (
-              <span className="absolute left-4 top-4 rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase text-white">
-                -{pct}%
-              </span>
-            )}
+            <div className="absolute left-4 top-4 flex flex-col gap-2">
+              {pct && (
+                <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase text-white shadow-soft">-{pct}%</span>
+              )}
+              {!product.available && (
+                <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase text-white">Agotado</span>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -80,7 +95,7 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* Info */}
       <div className="lg:pt-2">
         <p className="text-sm text-ink-muted">Ref. {product.ref}</p>
-        <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{product.name}</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-[2.6rem] sm:leading-[1.05]">{product.name}</h1>
 
         <div className="mt-3 flex items-center gap-2">
           <div className="flex text-brand">
@@ -101,6 +116,19 @@ export function ProductDetail({ product }: { product: Product }) {
           <span className="text-xs text-ink-muted">IVA incluido</span>
         </div>
 
+        {/* Availability status */}
+        <div className="mt-4">
+          {product.available ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700">
+              <CircleCheck size={15} /> En stock · listo para enviar
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-soft px-3 py-1 text-sm font-medium text-ink-muted">
+              <CircleSlash size={15} /> Temporalmente agotado
+            </span>
+          )}
+        </div>
+
         <p className="mt-5 text-ink-soft">{product.description}</p>
 
         {/* Colors */}
@@ -118,7 +146,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   title={c.name}
                   aria-pressed={color === c.name}
                   className={cn(
-                    "h-9 w-9 rounded-full border transition",
+                    "h-9 w-9 rounded-full border transition hover:scale-110",
                     color === c.name ? "border-ink ring-2 ring-brand ring-offset-2" : "border-black/10"
                   )}
                   style={{ backgroundColor: c.hex }}
@@ -136,22 +164,30 @@ export function ProductDetail({ product }: { product: Product }) {
               <button className="text-sm text-ink-muted underline-offset-2 hover:underline">Guía de tallas</button>
             </div>
             <div className="flex flex-wrap gap-2">
-              {product.sizes.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => {
-                    setSize(s);
-                    setError("");
-                  }}
-                  aria-pressed={size === s}
-                  className={cn(
-                    "min-w-[52px] rounded-xl border px-4 py-3 text-sm font-medium transition",
-                    size === s ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
-                  )}
-                >
-                  {s}
-                </button>
-              ))}
+              {product.sizes.map((s) => {
+                const isSoldOut = soldOutSizes.includes(s);
+                return (
+                  <button
+                    key={s}
+                    disabled={isSoldOut}
+                    onClick={() => {
+                      setSize(s);
+                      setError("");
+                    }}
+                    aria-pressed={size === s}
+                    className={cn(
+                      "relative min-w-[52px] rounded-xl border px-4 py-3 text-sm font-medium transition",
+                      isSoldOut
+                        ? "cursor-not-allowed border-line text-ink-muted line-through opacity-50"
+                        : size === s
+                          ? "border-ink bg-ink text-white"
+                          : "border-line hover:border-ink"
+                    )}
+                  >
+                    {s}
+                  </button>
+                );
+              })}
             </div>
             {error && <p className="mt-2 text-sm text-brand">{error}</p>}
           </div>
@@ -168,14 +204,16 @@ export function ProductDetail({ product }: { product: Product }) {
               <Plus size={16} />
             </button>
           </div>
-          <button onClick={handleAdd} className="btn-brand flex-1 sm:h-12">
-            {added ? (
+          <button onClick={handleAdd} disabled={!canBuy} className="btn-brand flex-1 sm:h-12">
+            {!product.available ? (
+              "No disponible"
+            ) : added ? (
               <>
                 <Check size={18} /> Añadido a la cesta
               </>
             ) : (
               <>
-                <ShoppingBag size={18} /> Añadir a la cesta · {money(product.price * qty)}
+                <ShoppingBag size={18} /> Añadir · {money(product.price * qty)}
               </>
             )}
           </button>

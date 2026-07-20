@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
+import { SafeImage } from "@/components/SafeImage";
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, setQty, remove, subtotal, freeShippingThreshold, freeShippingRemaining } = useCart();
@@ -78,7 +78,7 @@ export function CartDrawer() {
                         onClick={closeCart}
                         className="relative h-24 w-20 flex-none overflow-hidden rounded-xl bg-paper-soft"
                       >
-                        <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover" />
+                        <SafeImage src={item.image} alt={item.name} fill sizes="80px" className="object-cover" />
                       </Link>
                       <div className="flex flex-1 flex-col">
                         <div className="flex justify-between gap-2">
